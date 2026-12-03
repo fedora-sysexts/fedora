@@ -1,26 +1,3 @@
-  publish-sysexts:
-    runs-on: "ubuntu-24.04"
-    container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
-      options: "--privileged --security-opt label=disable --user 0:0"
-    # Run after the builds and versionned release
-    needs:
-      - build-fedora-44-x86_64
-      - build-fedora-44-aarch64
-      - build-fedora-45-x86_64
-      - build-fedora-45-aarch64
-      - build-fedora-silverblue-44-x86_64
-      - build-fedora-silverblue-44-aarch64
-      - build-fedora-silverblue-45-x86_64
-      - build-fedora-silverblue-45-aarch64
-      - build-fedora-kinoite-44-x86_64
-      - build-fedora-kinoite-44-aarch64
-      - build-fedora-kinoite-45-x86_64
-      - build-fedora-kinoite-45-aarch64
-      - build-fedora-coreos-stable-x86_64
-      - build-fedora-coreos-stable-aarch64
-      - build-fedora-coreos-next-x86_64
-      - build-fedora-coreos-next-aarch64
     # Use `always()` to still run if any dependent job fails
     if: ${{ always() && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
     steps:

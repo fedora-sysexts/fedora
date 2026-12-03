@@ -128,7 +128,12 @@ main() {
         done
     done
 
-    # TODO: Dynamic list of jobs to depend on
+    cat "${tmpl}/20_sysexts_gather_header"
+    for jobname in "${jobnames[@]}"; do
+        for arch in "${arches[@]}"; do
+            echo "      - build-${jobname}-${arch}"
+        done
+    done
     cat "${tmpl}/20_sysexts_gather"
     } > ".github/workflows/sysexts-fedora.yml"
 }
