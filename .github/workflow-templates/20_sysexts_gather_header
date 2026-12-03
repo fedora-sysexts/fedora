@@ -1,5 +1,5 @@
   publish-sysexts:
-    runs-on: "ubuntu-24.04"
+    runs-on: "%%RUNSON%%"
     container:
       image: "ghcr.io/fedora-sysexts/buildroot:latest"
       options: "--privileged --security-opt label=disable --user 0:0"

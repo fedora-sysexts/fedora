@@ -31,6 +31,8 @@ main() {
 
     local -r registry="quay.io/fedora-ostree-desktops"
 
+    local -r runner="ubuntu-26.04"
+
     arches=(
         'x86_64'
         'aarch64'
@@ -111,9 +113,9 @@ main() {
         "${tmpl}/00_sysexts_header"
 
     for arch in "${arches[@]}"; do
-        runson="ubuntu-24.04"
+        runson="${runner}"
         if [[ "${arch}" == "aarch64" ]]; then
-            runson="ubuntu-24.04-arm"
+            runson="${runner}-arm"
         fi
         for image in "${images[@]}"; do
             sed -e "s|%%JOBNAME%%|${jobnames["${image}"]}-${arch}|g" \
@@ -128,7 +130,8 @@ main() {
         done
     done
 
-    cat "${tmpl}/20_sysexts_gather_header"
+    sed -e "s|%%RUNSON%%|${runner}|g" \
+        "${tmpl}/20_sysexts_gather_header"
     for jobname in "${jobnames[@]}"; do
         for arch in "${arches[@]}"; do
             echo "      - build-${jobname}-${arch}"
