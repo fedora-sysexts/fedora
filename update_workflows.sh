@@ -129,16 +129,7 @@ main() {
     done
 
     # TODO: Dynamic list of jobs to depend on
-    all_sysexts=()
-    for arch in "${arches[@]}"; do
-        for image in "${images[@]}"; do
-            for s in $(echo "${sysexts["${image}-${arch}"]}" | tr ';' ' '); do
-                all_sysexts+=("${s}")
-            done
-        done
-    done
-    uniq_sysexts="$(echo "${all_sysexts[@]}" | tr ' ' '\n' | sort -u | tr '\n' ';')"
-    sed -e "s|%%SYSEXTS%%|${uniq_sysexts}|g" "${tmpl}/20_sysexts_gather"
+    cat "${tmpl}/20_sysexts_gather"
     } > ".github/workflows/sysexts-fedora.yml"
 }
 
