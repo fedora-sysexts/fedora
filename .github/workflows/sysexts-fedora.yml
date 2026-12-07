@@ -46,7 +46,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -417,7 +417,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -782,7 +782,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -823,7 +823,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -864,7 +864,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -893,7 +893,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -922,7 +922,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -1035,7 +1035,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -1148,7 +1148,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -1519,7 +1519,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -1884,7 +1884,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -1925,7 +1925,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -1966,7 +1966,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -1995,7 +1995,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -2024,7 +2024,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -2137,7 +2137,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
@@ -2267,7 +2267,7 @@ jobs:
     if: ${{ always() && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
     steps:
       - name: "Checkout repo"
-        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
         with:
           persist-credentials: false
 
