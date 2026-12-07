@@ -11,6 +11,18 @@
 set -euo pipefail
 # set -x
 
+find_action_version() {
+    local -r action="${1}"
+    local -r workflow=".github/workflows/pages.yml"
+    if [[ $(command -v yq) ]]; then
+        yq ".jobs.build.steps[] | select(.name == \"${action}\")| .uses" < "${workflow}"
+    else
+        python3 -c 'import sys, yaml, json; y=yaml.safe_load(sys.stdin.read()); print(json.dumps(y))' \
+            < ${workflow} \
+            | jq -r ".jobs.build.steps[] | select(.name == \"${action}\")| .uses"
+    fi
+}
+
 main() {
     if [[ ! -d .github ]] || [[ ! -d .git ]]; then
         echo "This script must be run at the root of the repo"
@@ -48,6 +60,10 @@ main() {
         '44'
         '45'
     )
+
+    # Get action versions
+    declare -A actions
+    actions["actions/checkout"]="$(find_action_version "Checkout")"
 
     # Generate image list
     declare -a images
@@ -121,6 +137,7 @@ main() {
             sed -e "s|%%JOBNAME%%|${jobnames["${image}"]}-${arch}|g" \
                 -e "s|%%RUNSON%%|${runson}|g" \
                 -e "s|%%IMAGE%%|${image}|g" \
+                -e "s|%%ACTIONS_CHECKOUT%%|${actions["actions/checkout"]}|g" \
                 "${tmpl}/10_sysexts_build_header"
             echo ""
             for s in $(echo "${sysexts["${image}-${arch}"]}" | tr ';' ' '); do
@@ -137,7 +154,8 @@ main() {
             echo "      - build-${jobname}-${arch}"
         done
     done
-    cat "${tmpl}/20_sysexts_gather"
+    sed -e "s|%%ACTIONS_CHECKOUT%%|${actions["actions/checkout"]}|g" \
+        "${tmpl}/20_sysexts_gather"
     } > ".github/workflows/sysexts-fedora.yml"
 }
 
