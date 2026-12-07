@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Timothée Ravier <tim@siosm.fr>
+# SPDX-FileCopyrightText: Fedora sysexts contributors
 # SPDX-License-Identifier: CC0-1.0
 
 name: "Build and publish a sysext"
