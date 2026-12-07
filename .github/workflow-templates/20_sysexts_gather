@@ -2,7 +2,7 @@
     if: ${{ always() && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
     steps:
       - name: "Checkout repo"
-        uses: actions/checkout@v6
+        uses: "%%ACTIONS_CHECKOUT%%"
 
       - name: "Mark directory as safe"
         run: |
