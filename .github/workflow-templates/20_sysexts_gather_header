@@ -1,7 +1,7 @@
   publish-sysexts:
     runs-on: "%%RUNSON%%"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     # Run after the builds and versionned release
     needs:

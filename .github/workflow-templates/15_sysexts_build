@@ -1,5 +1,5 @@
       - name: "Build sysext: %%SYSEXT%%"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: '%%SYSEXT%%'
           image: ${{ env.IMAGE }}
