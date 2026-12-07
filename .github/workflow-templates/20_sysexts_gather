@@ -3,6 +3,8 @@
     steps:
       - name: "Checkout repo"
         uses: "%%ACTIONS_CHECKOUT%%"
+        with:
+          persist-credentials: false
 
       - name: "Mark directory as safe"
         run: |
@@ -10,4 +12,4 @@
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Gather all sysexts releases"
-        uses: ./.github/actions/gather
+        uses: $/.github/actions/gather

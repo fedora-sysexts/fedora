@@ -24,9 +24,10 @@ on:
         default: false
         type: boolean
 
-# Needed to allow creating a release
+# Needed to allow creating a release. Given at the workflow level as all jobs
+# require it.
 permissions:
-  contents: write
+  contents: write # zizmor: ignore[excessive-permissions]
 
 # Prevent multiple workflow runs from racing to ensure that pushes are made
 # sequentialy for the main branch. Also cancel in progress workflow runs.
@@ -38,7 +39,7 @@ jobs:
   build-fedora-44-x86_64:
     runs-on: "ubuntu-26.04"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora-ostree-desktops/base-atomic:44"
@@ -46,6 +47,8 @@ jobs:
     steps:
       - name: "Checkout repo"
         uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -57,349 +60,349 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: adobe-source-code-pro-fonts"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'adobe-source-code-pro-fonts'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: arm-image-installer"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'arm-image-installer'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: btop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'btop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: bwm-ng"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'bwm-ng'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: chromium"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'chromium'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: distrobox"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'distrobox'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: emacs"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'emacs'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: erofs-utils"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'erofs-utils'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: et"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'et'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fastfetch"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fastfetch'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fd-find"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fd-find'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: firefox"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'firefox'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fish"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fish'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: foot"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'foot'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fuse2"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fuse2'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: gcc"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'gcc'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: gh"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'gh'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-absorb"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-absorb'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-delta"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-delta'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-email"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-email'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-lfs"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-lfs'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: helix"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'helix'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: htop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'htop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: igt-gpu-tools"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'igt-gpu-tools'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: incus-agent"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'incus-agent'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: incus"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'incus'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: inxi"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'inxi'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: iotop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'iotop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: iwd"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'iwd'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: just"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'just'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: keepassxc"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'keepassxc'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kitty"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kitty'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: krb5-workstation"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'krb5-workstation'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libgda"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libgda'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libratbag"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libratbag'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libvirtd-desktop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libvirtd-desktop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: minicom"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'minicom'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: moby-engine"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'moby-engine'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: mosh"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'mosh'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: nebula"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'nebula'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: neovim"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'neovim'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: noctalia"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'noctalia'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: powertop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'powertop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: qutebrowser"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'qutebrowser'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: ripgrep"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'ripgrep'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: socat"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'socat'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: source-foundry-hack-fonts"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'source-foundry-hack-fonts'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: steam-devices"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'steam-devices'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: strace"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'strace'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: subscription-manager"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'subscription-manager'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: syncthing-tools"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'syncthing-tools'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: syncthing"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'syncthing'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: tmux"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'tmux'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: tree"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'tree'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: vim"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'vim'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: vis"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'vis'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: zoxide"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'zoxide'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: zsh"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'zsh'
           image: ${{ env.IMAGE }}
@@ -407,7 +410,7 @@ jobs:
   build-fedora-45-x86_64:
     runs-on: "ubuntu-26.04"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora-ostree-desktops/base-atomic:45"
@@ -415,6 +418,8 @@ jobs:
     steps:
       - name: "Checkout repo"
         uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -426,343 +431,343 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: adobe-source-code-pro-fonts"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'adobe-source-code-pro-fonts'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: arm-image-installer"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'arm-image-installer'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: btop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'btop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: bwm-ng"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'bwm-ng'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: chromium"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'chromium'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: distrobox"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'distrobox'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: emacs"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'emacs'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: erofs-utils"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'erofs-utils'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: et"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'et'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fastfetch"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fastfetch'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fd-find"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fd-find'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: firefox"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'firefox'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fish"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fish'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: foot"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'foot'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fuse2"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fuse2'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: gcc"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'gcc'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: gh"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'gh'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-absorb"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-absorb'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-delta"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-delta'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-email"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-email'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-lfs"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-lfs'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: helix"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'helix'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: htop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'htop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: igt-gpu-tools"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'igt-gpu-tools'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: incus-agent"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'incus-agent'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: incus"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'incus'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: inxi"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'inxi'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: iotop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'iotop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: iwd"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'iwd'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: just"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'just'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: keepassxc"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'keepassxc'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kitty"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kitty'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: krb5-workstation"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'krb5-workstation'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libgda"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libgda'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libratbag"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libratbag'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libvirtd-desktop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libvirtd-desktop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: minicom"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'minicom'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: moby-engine"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'moby-engine'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: mosh"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'mosh'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: nebula"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'nebula'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: neovim"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'neovim'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: powertop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'powertop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: qutebrowser"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'qutebrowser'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: ripgrep"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'ripgrep'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: socat"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'socat'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: source-foundry-hack-fonts"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'source-foundry-hack-fonts'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: steam-devices"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'steam-devices'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: strace"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'strace'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: subscription-manager"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'subscription-manager'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: syncthing-tools"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'syncthing-tools'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: syncthing"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'syncthing'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: tmux"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'tmux'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: tree"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'tree'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: vim"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'vim'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: vis"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'vis'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: zoxide"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'zoxide'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: zsh"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'zsh'
           image: ${{ env.IMAGE }}
@@ -770,14 +775,16 @@ jobs:
   build-fedora-silverblue-44-x86_64:
     runs-on: "ubuntu-26.04"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora-ostree-desktops/silverblue:44"
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: actions/checkout@v6
+        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -789,19 +796,19 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: btrfs-assistant"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'btrfs-assistant'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: niri"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'niri'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: wireshark-silverblue"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'wireshark-silverblue'
           image: ${{ env.IMAGE }}
@@ -809,14 +816,16 @@ jobs:
   build-fedora-silverblue-45-x86_64:
     runs-on: "ubuntu-26.04"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora-ostree-desktops/silverblue:45"
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: actions/checkout@v6
+        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -828,19 +837,19 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: btrfs-assistant"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'btrfs-assistant'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: niri"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'niri'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: wireshark-silverblue"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'wireshark-silverblue'
           image: ${{ env.IMAGE }}
@@ -848,14 +857,16 @@ jobs:
   build-fedora-kinoite-44-x86_64:
     runs-on: "ubuntu-26.04"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora-ostree-desktops/kinoite:44"
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: actions/checkout@v6
+        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -867,7 +878,7 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: wireshark-kinoite"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'wireshark-kinoite'
           image: ${{ env.IMAGE }}
@@ -875,14 +886,16 @@ jobs:
   build-fedora-kinoite-45-x86_64:
     runs-on: "ubuntu-26.04"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora-ostree-desktops/kinoite:45"
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: actions/checkout@v6
+        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -894,7 +907,7 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: wireshark-kinoite"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'wireshark-kinoite'
           image: ${{ env.IMAGE }}
@@ -902,14 +915,16 @@ jobs:
   build-fedora-coreos-stable-x86_64:
     runs-on: "ubuntu-26.04"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora/fedora-coreos:stable"
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: actions/checkout@v6
+        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -921,91 +936,91 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: WALinuxAgent"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'WALinuxAgent'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: amazon-ec2-utils"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'amazon-ec2-utils'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: gdb"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'gdb'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.34"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.34'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.35"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.35'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.36"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.36'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.37"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.37'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.34"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.34'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.35"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.35'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.36"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.36'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.37"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.37'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libvirtd"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libvirtd'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: python3"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'python3'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: qemu-guest-agent"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'qemu-guest-agent'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: semanage"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'semanage'
           image: ${{ env.IMAGE }}
@@ -1013,14 +1028,16 @@ jobs:
   build-fedora-coreos-next-x86_64:
     runs-on: "ubuntu-26.04"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora/fedora-coreos:next"
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: actions/checkout@v6
+        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -1032,91 +1049,91 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: WALinuxAgent"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'WALinuxAgent'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: amazon-ec2-utils"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'amazon-ec2-utils'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: gdb"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'gdb'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.34"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.34'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.35"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.35'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.36"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.36'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.37"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.37'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.34"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.34'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.35"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.35'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.36"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.36'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.37"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.37'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libvirtd"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libvirtd'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: python3"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'python3'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: qemu-guest-agent"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'qemu-guest-agent'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: semanage"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'semanage'
           image: ${{ env.IMAGE }}
@@ -1124,7 +1141,7 @@ jobs:
   build-fedora-44-aarch64:
     runs-on: "ubuntu-26.04-arm"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora-ostree-desktops/base-atomic:44"
@@ -1132,6 +1149,8 @@ jobs:
     steps:
       - name: "Checkout repo"
         uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -1143,349 +1162,349 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: adobe-source-code-pro-fonts"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'adobe-source-code-pro-fonts'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: arm-image-installer"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'arm-image-installer'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: btop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'btop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: bwm-ng"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'bwm-ng'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: chromium"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'chromium'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: distrobox"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'distrobox'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: emacs"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'emacs'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: erofs-utils"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'erofs-utils'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: et"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'et'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fastfetch"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fastfetch'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fd-find"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fd-find'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: firefox"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'firefox'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fish"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fish'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: foot"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'foot'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fuse2"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fuse2'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: gcc"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'gcc'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: gh"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'gh'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-absorb"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-absorb'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-delta"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-delta'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-email"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-email'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-lfs"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-lfs'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: helix"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'helix'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: htop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'htop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: igt-gpu-tools"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'igt-gpu-tools'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: incus-agent"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'incus-agent'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: incus"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'incus'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: inxi"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'inxi'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: iotop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'iotop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: iwd"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'iwd'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: just"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'just'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: keepassxc"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'keepassxc'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kitty"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kitty'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: krb5-workstation"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'krb5-workstation'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libgda"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libgda'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libratbag"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libratbag'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libvirtd-desktop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libvirtd-desktop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: minicom"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'minicom'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: moby-engine"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'moby-engine'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: mosh"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'mosh'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: nebula"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'nebula'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: neovim"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'neovim'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: noctalia"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'noctalia'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: powertop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'powertop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: qutebrowser"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'qutebrowser'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: ripgrep"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'ripgrep'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: socat"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'socat'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: source-foundry-hack-fonts"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'source-foundry-hack-fonts'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: steam-devices"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'steam-devices'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: strace"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'strace'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: subscription-manager"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'subscription-manager'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: syncthing-tools"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'syncthing-tools'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: syncthing"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'syncthing'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: tmux"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'tmux'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: tree"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'tree'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: vim"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'vim'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: vis"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'vis'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: zoxide"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'zoxide'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: zsh"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'zsh'
           image: ${{ env.IMAGE }}
@@ -1493,7 +1512,7 @@ jobs:
   build-fedora-45-aarch64:
     runs-on: "ubuntu-26.04-arm"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora-ostree-desktops/base-atomic:45"
@@ -1501,6 +1520,8 @@ jobs:
     steps:
       - name: "Checkout repo"
         uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -1512,343 +1533,343 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: adobe-source-code-pro-fonts"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'adobe-source-code-pro-fonts'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: arm-image-installer"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'arm-image-installer'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: btop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'btop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: bwm-ng"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'bwm-ng'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: chromium"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'chromium'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: distrobox"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'distrobox'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: emacs"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'emacs'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: erofs-utils"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'erofs-utils'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: et"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'et'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fastfetch"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fastfetch'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fd-find"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fd-find'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: firefox"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'firefox'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fish"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fish'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: foot"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'foot'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: fuse2"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'fuse2'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: gcc"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'gcc'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: gh"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'gh'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-absorb"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-absorb'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-delta"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-delta'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-email"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-email'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: git-lfs"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'git-lfs'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: helix"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'helix'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: htop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'htop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: igt-gpu-tools"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'igt-gpu-tools'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: incus-agent"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'incus-agent'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: incus"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'incus'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: inxi"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'inxi'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: iotop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'iotop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: iwd"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'iwd'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: just"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'just'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: keepassxc"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'keepassxc'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kitty"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kitty'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: krb5-workstation"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'krb5-workstation'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libgda"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libgda'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libratbag"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libratbag'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libvirtd-desktop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libvirtd-desktop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: minicom"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'minicom'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: moby-engine"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'moby-engine'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: mosh"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'mosh'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: nebula"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'nebula'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: neovim"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'neovim'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: powertop"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'powertop'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: qutebrowser"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'qutebrowser'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: ripgrep"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'ripgrep'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: socat"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'socat'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: source-foundry-hack-fonts"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'source-foundry-hack-fonts'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: steam-devices"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'steam-devices'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: strace"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'strace'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: subscription-manager"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'subscription-manager'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: syncthing-tools"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'syncthing-tools'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: syncthing"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'syncthing'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: tmux"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'tmux'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: tree"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'tree'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: vim"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'vim'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: vis"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'vis'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: zoxide"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'zoxide'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: zsh"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'zsh'
           image: ${{ env.IMAGE }}
@@ -1856,14 +1877,16 @@ jobs:
   build-fedora-silverblue-44-aarch64:
     runs-on: "ubuntu-26.04-arm"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora-ostree-desktops/silverblue:44"
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: actions/checkout@v6
+        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -1875,19 +1898,19 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: btrfs-assistant"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'btrfs-assistant'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: niri"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'niri'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: wireshark-silverblue"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'wireshark-silverblue'
           image: ${{ env.IMAGE }}
@@ -1895,14 +1918,16 @@ jobs:
   build-fedora-silverblue-45-aarch64:
     runs-on: "ubuntu-26.04-arm"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora-ostree-desktops/silverblue:45"
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: actions/checkout@v6
+        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -1914,19 +1939,19 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: btrfs-assistant"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'btrfs-assistant'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: niri"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'niri'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: wireshark-silverblue"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'wireshark-silverblue'
           image: ${{ env.IMAGE }}
@@ -1934,14 +1959,16 @@ jobs:
   build-fedora-kinoite-44-aarch64:
     runs-on: "ubuntu-26.04-arm"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora-ostree-desktops/kinoite:44"
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: actions/checkout@v6
+        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -1953,7 +1980,7 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: wireshark-kinoite"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'wireshark-kinoite'
           image: ${{ env.IMAGE }}
@@ -1961,14 +1988,16 @@ jobs:
   build-fedora-kinoite-45-aarch64:
     runs-on: "ubuntu-26.04-arm"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora-ostree-desktops/kinoite:45"
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: actions/checkout@v6
+        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -1980,7 +2009,7 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: wireshark-kinoite"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'wireshark-kinoite'
           image: ${{ env.IMAGE }}
@@ -1988,14 +2017,16 @@ jobs:
   build-fedora-coreos-stable-aarch64:
     runs-on: "ubuntu-26.04-arm"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora/fedora-coreos:stable"
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: actions/checkout@v6
+        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -2007,91 +2038,91 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: WALinuxAgent"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'WALinuxAgent'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: amazon-ec2-utils"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'amazon-ec2-utils'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: gdb"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'gdb'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.34"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.34'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.35"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.35'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.36"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.36'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.37"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.37'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.34"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.34'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.35"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.35'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.36"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.36'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.37"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.37'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libvirtd"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libvirtd'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: python3"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'python3'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: qemu-guest-agent"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'qemu-guest-agent'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: semanage"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'semanage'
           image: ${{ env.IMAGE }}
@@ -2099,14 +2130,16 @@ jobs:
   build-fedora-coreos-next-aarch64:
     runs-on: "ubuntu-26.04-arm"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "quay.io/fedora/fedora-coreos:next"
       FORCE_REBUILD: ${{ inputs.force-rebuild }}
     steps:
       - name: "Checkout repo"
-        uses: actions/checkout@v6
+        uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
@@ -2118,91 +2151,91 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Build sysext: WALinuxAgent"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'WALinuxAgent'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: amazon-ec2-utils"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'amazon-ec2-utils'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: gdb"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'gdb'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.34"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.34'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.35"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.35'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.36"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.36'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-1.37"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-1.37'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.34"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.34'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.35"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.35'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.36"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.36'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: kubernetes-cri-o-1.37"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'kubernetes-cri-o-1.37'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: libvirtd"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'libvirtd'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: python3"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'python3'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: qemu-guest-agent"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'qemu-guest-agent'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: semanage"
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
         with:
           sysext: 'semanage'
           image: ${{ env.IMAGE }}
@@ -2210,7 +2243,7 @@ jobs:
   publish-sysexts:
     runs-on: "ubuntu-26.04"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     # Run after the builds and versionned release
     needs:
@@ -2235,6 +2268,8 @@ jobs:
     steps:
       - name: "Checkout repo"
         uses: "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        with:
+          persist-credentials: false
 
       - name: "Mark directory as safe"
         run: |
@@ -2242,4 +2277,4 @@ jobs:
           git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: "Gather all sysexts releases"
-        uses: ./.github/actions/gather
+        uses: $/.github/actions/gather

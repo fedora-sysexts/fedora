@@ -24,9 +24,10 @@ on:
         default: false
         type: boolean
 
-# Needed to allow creating a release
+# Needed to allow creating a release. Given at the workflow level as all jobs
+# require it.
 permissions:
-  contents: write
+  contents: write # zizmor: ignore[excessive-permissions]
 
 # Prevent multiple workflow runs from racing to ensure that pushes are made
 # sequentialy for the main branch. Also cancel in progress workflow runs.

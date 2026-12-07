@@ -1,7 +1,7 @@
   build-%%JOBNAME%%:
     runs-on: "%%RUNSON%%"
     container:
-      image: "ghcr.io/fedora-sysexts/buildroot:latest"
+      image: "ghcr.io/fedora-sysexts/buildroot:latest" # zizmor: ignore[unpinned-images]
       options: "--privileged --security-opt label=disable --user 0:0"
     env:
       IMAGE: "%%IMAGE%%"
@@ -9,6 +9,8 @@
     steps:
       - name: "Checkout repo"
         uses: "%%ACTIONS_CHECKOUT%%"
+        with:
+          persist-credentials: false
 
       - name: "Setup artifacts and dnf cache directories"
         run: |
