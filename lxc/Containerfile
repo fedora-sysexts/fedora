@@ -1,0 +1,10 @@
+FROM baseimage
+
+RUN <<EORUN
+set -xeuo pipefail
+dnf install -y \
+    lxc \
+    lxc-templates \
+    lxcfs
+dnf clean all
+EORUN

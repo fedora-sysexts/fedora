@@ -275,6 +275,12 @@ jobs:
           sysext: 'libvirtd-desktop'
           image: ${{ env.IMAGE }}
 
+      - name: "Build sysext: lxc"
+        uses: $/.github/actions/build
+        with:
+          sysext: 'lxc'
+          image: ${{ env.IMAGE }}
+
       - name: "Build sysext: minicom"
         uses: $/.github/actions/build
         with:
@@ -644,6 +650,12 @@ jobs:
         uses: $/.github/actions/build
         with:
           sysext: 'libvirtd-desktop'
+          image: ${{ env.IMAGE }}
+
+      - name: "Build sysext: lxc"
+        uses: $/.github/actions/build
+        with:
+          sysext: 'lxc'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: minicom"
@@ -1383,6 +1395,12 @@ jobs:
           sysext: 'libvirtd-desktop'
           image: ${{ env.IMAGE }}
 
+      - name: "Build sysext: lxc"
+        uses: $/.github/actions/build
+        with:
+          sysext: 'lxc'
+          image: ${{ env.IMAGE }}
+
       - name: "Build sysext: minicom"
         uses: $/.github/actions/build
         with:
@@ -1752,6 +1770,12 @@ jobs:
         uses: $/.github/actions/build
         with:
           sysext: 'libvirtd-desktop'
+          image: ${{ env.IMAGE }}
+
+      - name: "Build sysext: lxc"
+        uses: $/.github/actions/build
+        with:
+          sysext: 'lxc'
           image: ${{ env.IMAGE }}
 
       - name: "Build sysext: minicom"

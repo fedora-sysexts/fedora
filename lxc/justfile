@@ -1,0 +1,12 @@
+name := "lxc"
+packages := "
+lxc
+lxc-templates
+lxcfs
+"
+version_package := "lxc"
+files := "usr"
+
+import '../sysext.just'
+
+all: default
